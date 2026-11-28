@@ -7,11 +7,10 @@
 <style>
   :root { --line:#c9ccd1; --ink:#1b1d21; --muted:#6b7178; }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
          color:var(--ink); background:#f4f5f6; }
-  .sheet { max-width:820px; margin:0 auto; background:#fff; padding:32px 36px 64px; }
+  .sheet { max-width:820px; margin:0 auto; background:#fff; padding:32px 36px 80px; }
 
-  /* Passwort-Gatter */
   #gate { max-width:360px; margin:18vh auto; background:#fff; padding:28px;
           border:1px solid var(--line); border-radius:10px; text-align:center; }
   #gate input { width:100%; padding:10px; margin:12px 0; border:1px solid var(--line);
@@ -22,16 +21,16 @@
 
   h1 { font-size:22px; margin:0 0 4px; }
   .meta { color:var(--muted); font-size:14px; margin-bottom:24px; }
-  h2 { font-size:17px; margin:28px 0 8px; padding-bottom:4px;
+  h2 { font-size:17px; margin:30px 0 10px; padding-bottom:4px;
        border-bottom:2px solid var(--ink); }
-  .task { margin:16px 0 24px; }
-  .label { font-weight:600; margin-bottom:6px; }
+  p { margin:0 0 12px; }
+  .task { margin:14px 0 26px; }
   .hint { color:var(--muted); font-size:14px; margin-bottom:8px; }
 
   table { width:100%; border-collapse:collapse; }
   th, td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
   th { background:#f0f1f3; font-size:14px; }
-  td.fn { width:26%; font-weight:600; }
+  td.fn { width:24%; font-weight:600; }
 
   input[type=text] { width:100%; border:0; border-bottom:1px solid var(--line);
                      font:inherit; padding:4px 2px; background:transparent; }
@@ -50,7 +49,6 @@
   .bar button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
   .status { margin-right:auto; color:var(--muted); font-size:13px; align-self:center; }
 
-  /* Druck */
   .printonly { display:none; }
   @media print {
     body { background:#fff; }
@@ -59,7 +57,7 @@
     .printonly { display:block; }
     textarea, input[type=text] { display:none !important; }
     .printonly.area { border:1px solid var(--line); border-radius:6px;
-                      padding:8px; min-height:60px; white-space:pre-wrap; }
+                      padding:8px; min-height:64px; white-space:pre-wrap; }
     h2 { break-after:avoid; }
     .task { break-inside:avoid; }
     @page { margin:16mm; }
@@ -68,7 +66,6 @@
 </head>
 <body>
 
-<!-- Passwort-Gatter -->
 <div id="gate" class="no-print">
   <strong>Musik 7 · Popularmusik</strong>
   <input id="pw" type="password" placeholder="Zugangscode" autocomplete="off">
@@ -76,7 +73,6 @@
   <div class="err" id="pwerr"></div>
 </div>
 
-<!-- Inhalt -->
 <div class="sheet" id="app" hidden>
 
   <h1>Wer steht auf der Bühne?</h1>
@@ -88,19 +84,29 @@
   </div>
 
   <h2>Text: Die vier Funktionen einer Band</h2>
-  <p>Eine Rockband ist keine Sammlung von Instrumenten, sondern eine Aufgabenteilung.
-  Vier Funktionen müssen besetzt sein, damit ein Song funktioniert.</p>
-  <p><strong>Zeit</strong> – Das Schlagzeug hält den Puls. Es gibt vor, wann alle anderen
-  spielen müssen, und sorgt dafür, dass die Band zusammenbleibt.</p>
-  <p><strong>Fundament</strong> – Der Bass spielt die tiefen Töne. Er verbindet den Rhythmus
-  des Schlagzeugs mit den Akkorden der Gitarre und gibt der Musik einen Boden.</p>
-  <p><strong>Harmonie</strong> – Gitarre oder Keyboard spielen die Akkorde. Sie füllen den
-  Klang und legen fest, ob ein Song hell oder dunkel klingt.</p>
-  <p><strong>Ganz oben</strong> – Der Gesang trägt die Melodie. An ihm erkennen die meisten
-  Hörer einen Song wieder.</p>
-  <p>Auf einer Aufnahme hört man oft mehr als vier Personen. Die Band spielt ihre Stimmen
-  einzeln ein und legt sie übereinander. Dieses Verfahren heißt <strong>Overdubbing</strong>.
-  Der Studioklang ist deshalb größer als die Band, die man live sehen kann.</p>
+  <p>Wer eine Rockband auf der Bühne sieht, sieht zuerst Instrumente: Gitarren, einen Bass,
+  ein Schlagzeug, manchmal ein Keyboard. Entscheidend ist aber etwas anderes. Eine Band
+  funktioniert nur, weil jeder eine bestimmte Aufgabe übernimmt und sich darauf verlässt,
+  dass die anderen ihre Aufgabe auch erfüllen. Diese Aufteilung hat sich seit den
+  1960er-Jahren kaum verändert — sie ist bis heute der Bauplan, nach dem die meisten Bands
+  arbeiten.</p>
+  <p>Eine dieser Aufgaben ist die <strong>Zeit</strong>. Das Schlagzeug hält den Puls und
+  gibt vor, wann alle anderen spielen müssen. Wer schon einmal versucht hat, mit anderen
+  zusammen zu musizieren, weiß, wie schnell das auseinanderfällt: Sobald niemand mehr den
+  Takt hält, löst sich der Klang in Einzelteile auf. Die Zeit sorgt dafür, dass die Musik
+  zusammenbleibt.</p>
+  <p>Darunter liegt das <strong>Fundament</strong>. Der Bass spielt die tiefen Töne und
+  verbindet zwei Dinge, die sonst getrennt blieben: den Rhythmus des Schlagzeugs und die
+  Akkorde der Gitarre. Er ist selten das, was man zuerst hört — aber wenn er fehlt, wirkt
+  die Musik sofort dünn und haltlos.</p>
+  <p>Die <strong>Harmonie</strong> übernehmen Gitarre oder Keyboard. Sie spielen die Akkorde,
+  füllen den Klang und legen fest, ob ein Song hell oder dunkel klingt.</p>
+  <p>Die <strong>Melodie</strong> schließlich trägt der Gesang. Sie ist das, was man
+  mitsummen kann, und meistens der Grund, warum man einen Song wiedererkennt.</p>
+  <p>Diese vier Funktionen sind ein Bauplan, keine Vorschrift. Es gibt Bands ohne
+  Rhythmusgitarre, Bands, in denen ein einziges Instrument zwei Aufgaben übernimmt, und
+  Bands, die mit einem Computer arbeiten. In jedem Fall gilt aber: Fehlt eine Funktion,
+  muss sie ersetzt werden. Sonst fällt die Musik auseinander.</p>
 
   <h2>Aufgabe 1 – Tabelle</h2>
   <div class="task">
@@ -111,31 +117,29 @@
         <tr><td class="fn">Zeit</td><td><input type="text" id="t1a"></td><td><input type="text" id="t1b"></td></tr>
         <tr><td class="fn">Fundament</td><td><input type="text" id="t2a"></td><td><input type="text" id="t2b"></td></tr>
         <tr><td class="fn">Harmonie</td><td><input type="text" id="t3a"></td><td><input type="text" id="t3b"></td></tr>
-        <tr><td class="fn">Ganz oben</td><td><input type="text" id="t4a"></td><td><input type="text" id="t4b"></td></tr>
+        <tr><td class="fn">Melodie</td><td><input type="text" id="t4a"></td><td><input type="text" id="t4b"></td></tr>
       </tbody>
     </table>
   </div>
 
-  <h2>Aufgabe 2 – Fehlende Funktion</h2>
+  <h2>Aufgabe 2 – Zwei Fragen zum Text</h2>
   <div class="task">
-    <div class="hint">Wähle zwei Funktionen aus. Erkläre für jede in einem Satz,
-    was passiert, wenn sie in einer Band fehlt.</div>
-    <textarea id="a2"></textarea>
+    <div class="hint">a) Der Bass ist selten das, was man zuerst hört. Erkläre trotzdem,
+    warum er für eine Band wichtig ist.</div>
+    <textarea id="a2a"></textarea>
+  </div>
+  <div class="task">
+    <div class="hint">b) Der Text sagt: „Fehlt eine Funktion, muss sie ersetzt werden."
+    Erkläre in eigenen Worten, was damit gemeint ist.</div>
+    <textarea id="a2b"></textarea>
   </div>
 
-  <h2>Aufgabe 3 – Overdubbing nachweisen</h2>
+  <h2>Aufgabe 3 – Nach der Praxis</h2>
   <div class="task">
-    <div class="hint">Hört „Bohemian Rhapsody“ (Queens, 1975) – Ausschnitt über die Anlage.
-    Der Text erklärt Overdubbing. Belegt am Beispiel: Nennt eine Stelle, die nur durch
-    Overdubbing möglich ist, und erklärt, was ohne Overdubbing nicht möglich gewesen wäre.</div>
+    <div class="hint">Nenne die Funktion, die du bei „Wonderwall" gespielt hast.
+    Erkläre in drei Sätzen, was passiert wäre, wenn diese Funktion in eurer Gruppe
+    gefehlt hätte.</div>
     <textarea id="a3"></textarea>
-  </div>
-
-  <h2>Aufgabe 4 – Praxis Wonderwall</h2>
-  <div class="task">
-    <div class="hint">Nennt die Funktion, die ihr bei „Wonderwall“ gespielt habt.
-    Erklärt in drei Sätzen, was passiert wäre, wenn diese Funktion gefehlt hätte.</div>
-    <textarea id="a4"></textarea>
   </div>
 
 </div>
@@ -150,31 +154,25 @@
 (function () {
   "use strict";
 
-  // ---- Passwort ------------------------------------------------------
-  // ACHTUNG: nur ein Gatter gegen Zufallstreffer, kein Schutz.
-  var PASS = "pop2026";
+  var PASS = "pop2026";           // nur Gatter, kein Schutz
   var gate = document.getElementById("gate");
   var app  = document.getElementById("app");
   var bar  = document.querySelector(".bar");
+  bar.hidden = true;
 
-  function unlock() {
-    gate.hidden = true;
-    app.hidden = false;
-    bar.hidden = false;
-    load();
-  }
   document.getElementById("pwbtn").addEventListener("click", function () {
-    if (document.getElementById("pw").value === PASS) { unlock(); }
-    else { document.getElementById("pwerr").textContent = "Falscher Code."; }
+    if (document.getElementById("pw").value === PASS) {
+      gate.hidden = true; app.hidden = false; bar.hidden = false; load();
+    } else {
+      document.getElementById("pwerr").textContent = "Falscher Code.";
+    }
   });
   document.getElementById("pw").addEventListener("keydown", function (e) {
     if (e.key === "Enter") document.getElementById("pwbtn").click();
   });
-  bar.hidden = true;
 
-  // ---- Felder --------------------------------------------------------
   var FIELDS = ["f_name","f_kurs","t1a","t1b","t2a","t2b","t3a","t3b",
-                "t4a","t4b","a2","a3","a4"];
+                "t4a","t4b","a2a","a2b","a3"];
   var KEY = "musik7-block2";
 
   function save() {
@@ -214,14 +212,12 @@
     flash("geleert");
   });
 
-  // ---- Druck: Eingaben in statische Elemente spiegeln ----------------
   function mirror() {
     FIELDS.forEach(function (id) {
       var el = document.getElementById(id);
-      var val = el.value.trim();
       var d = document.createElement(el.tagName === "TEXTAREA" ? "div" : "span");
       d.className = "printonly" + (el.tagName === "TEXTAREA" ? " area" : "");
-      d.textContent = val || "\u00a0";
+      d.textContent = el.value.trim() || "\u00a0";
       el.parentNode.insertBefore(d, el);
     });
   }
@@ -230,8 +226,7 @@
   }
 
   document.getElementById("btnPrint").addEventListener("click", function () {
-    save();
-    window.print();
+    save(); window.print();
   });
   window.addEventListener("beforeprint", function () { unmirror(); mirror(); });
   window.addEventListener("afterprint", unmirror);
